@@ -5,38 +5,73 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ofertas en mis tiendas</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f4f5f7; color: #1f2937; padding: 16px; max-width: 600px; margin: 0 auto; }
-    
-    header { text-align: center; padding: 20px 10px 24px; animation: fadeDown 0.6s ease-out; }
-    header h1 { font-size: 1.5rem; color: #111827; font-weight: 800; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    body {
+      background: #f4f5f7;
+      color: #1f2937;
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
 
-    /* Tarjeta con animación de entrada */
+    header {
+      text-align: center;
+      padding: 20px 10px 24px;
+      animation: fadeDown 0.5s ease-out;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      color: #111827;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
     .card {
       background: #ffffff;
       border-radius: 14px;
       overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
       display: flex;
       flex-direction: column;
-      animation: fadeUp 0.6s ease-out both;
+      animation: fadeUp 0.5s ease-out both;
       transition: transform 0.2s ease;
     }
-    .card:active { transform: scale(0.98); }
 
-    /* Carrusel deslizable con el dedo */
-    .carousel-wrapper { position: relative; width: 100%; background: #fff; }
+    .card:active {
+      transform: scale(0.97);
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      background: #ffffff;
+    }
+
     .carousel {
       display: flex;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; /* Oculta barra en Firefox */
+      scrollbar-width: none;
     }
-    .carousel::-webkit-scrollbar { display: none; } /* Oculta barra en Chrome/Safari */
+
+    .carousel::-webkit-scrollbar {
+      display: none;
+    }
+
     .carousel img {
       flex: 0 0 100%;
       width: 100%;
@@ -46,24 +81,29 @@
       scroll-snap-align: start;
     }
 
-    /* Etiqueta pequeña si hay varias fotos */
-    .swipe-hint {
-      position: absolute;
-      bottom: 6px;
-      right: 8px;
-      background: rgba(17, 24, 39, 0.65);
-      color: #fff;
-      font-size: 0.65rem;
-      padding: 2px 6px;
-      border-radius: 10px;
-      pointer-events: none;
+    .card-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
     }
 
-    .card-body { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-    .card-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; line-height: 1.25; color: #111827; }
-    .card-desc { font-size: 0.76rem; color: #6b7280; margin-bottom: 12px; line-height: 1.3; }
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      line-height: 1.25;
+      color: #111827;
+    }
 
-    /* Botón con efecto de brillo animado */
+    .card-desc {
+      font-size: 0.76rem;
+      color: #6b7280;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
     .btn {
       position: relative;
       overflow: hidden;
@@ -78,6 +118,7 @@
       text-decoration: none;
       box-shadow: 0 2px 6px rgba(255, 230, 0, 0.4);
     }
+
     .btn::after {
       content: "";
       position: absolute;
@@ -85,19 +126,32 @@
       left: -100%;
       width: 60%;
       height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
       animation: shine 3s infinite;
     }
 
-    /* Animaciones */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     @keyframes shine {
       0% { left: -100%; }
       25% { left: 150%; }
@@ -118,7 +172,6 @@
       <div class="carousel-wrapper">
         <div class="carousel">
           <img src="https://http2.mlstatic.com/D_NQ_NP_2X_663637-MLA117980676237_092026-F.webp" alt="Tienda Casa Campaña Grandes Para Acampar 4-6">
-          <!-- Para activar el carrusel en este producto, pega más líneas de <img src="LINK_DE_FOTO"> aquí abajo -->
         </div>
       </div>
       <div class="card-body">
