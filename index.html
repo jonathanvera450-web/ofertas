@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas Recomendadas</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f5f7; color: #1f2937; padding: 16px; max-width: 600px; margin: 0 auto; }
+    header { text-align: center; padding: 20px 10px 24px; }
+    header h1 { font-size: 1.5rem; margin-bottom: 6px; color: #111827; }
+    header p { font-size: 0.95rem; color: #4b5563; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .card { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
+    .card img { width: 100%; height: 150px; object-fit: contain; background: #fff; padding: 8px; }
+    .card-body { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+    .card-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; line-height: 1.25; }
+    .card-desc { font-size: 0.78rem; color: #6b7280; margin-bottom: 10px; }
+    .btn { display: block; text-align: center; background: #ffe600; color: #111827; font-weight: 700; font-size: 0.85rem; padding: 10px 8px; border-radius: 8px; text-decoration: none; }
+    .btn:active { opacity: 0.85; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mis Recomendados</h1>
+    <p>Toca cualquier producto para verlo directo en Mercado Libre</p>
+  </header>
+
+  <main class="grid">
+
+    <!-- PRODUCTO 1 (Copia desde aquí hasta </div> para agregar más) -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x300?text=Foto+Producto+1" alt="Producto 1">
+      <div class="card-body">
+        <div>
+          <div class="card-title">Nombre del Producto 1</div>
+          <div class="card-desc">Breve motivo por el que lo recomiendas.</div>
+        </div>
+        <a class="btn" href="PEGA_AQUI_TU_LINK_DE_AFILIADO" target="_blank" rel="noopener">Ver en Mercado Libre</a>
+      </div>
+    </div>
+
+    <!-- PRODUCTO 2 -->
+    <div class="card">
+      <img src="https://via.placeholder.com/300x300?text=Foto+Producto+2" alt="Producto 2">
+      <div class="card-body">
+        <div>
+          <div class="card-title">Nombre del Producto 2</div>
+          <div class="card-desc">Calidad-precio excelente y envío rápido.</div>
+        </div>
+        <a class="btn" href="PEGA_AQUI_TU_LINK_DE_AFILIADO" target="_blank" rel="noopener">Ver en Mercado Libre</a>
+      </div>
+    </div>
+
+  </main>
+
+</body>
+</html>
