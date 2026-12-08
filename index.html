@@ -3,53 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ofertas Recomendadas</title>
+  <title>Ofertas en mis tiendas</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: #f4f5f7; color: #1f2937; padding: 16px; max-width: 600px; margin: 0 auto; }
-    header { text-align: center; padding: 20px 10px 24px; }
-    header h1 { font-size: 1.5rem; margin-bottom: 6px; color: #111827; }
-    header p { font-size: 0.95rem; color: #4b5563; }
+    
+    header { text-align: center; padding: 20px 10px 24px; animation: fadeDown 0.6s ease-out; }
+    header h1 { font-size: 1.5rem; color: #111827; font-weight: 800; }
+
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .card { background: #ffffff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,0.06); display: flex; flex-direction: column; }
-    .card img { width: 100%; height: 150px; object-fit: contain; background: #fff; padding: 8px; }
+
+    /* Tarjeta con animación de entrada */
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+      display: flex;
+      flex-direction: column;
+      animation: fadeUp 0.6s ease-out both;
+      transition: transform 0.2s ease;
+    }
+    .card:active { transform: scale(0.98); }
+
+    /* Carrusel deslizable con el dedo */
+    .carousel-wrapper { position: relative; width: 100%; background: #fff; }
+    .carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none; /* Oculta barra en Firefox */
+    }
+    .carousel::-webkit-scrollbar { display: none; } /* Oculta barra en Chrome/Safari */
+    .carousel img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      padding: 8px;
+      scroll-snap-align: start;
+    }
+
+    /* Etiqueta pequeña si hay varias fotos */
+    .swipe-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      background: rgba(17, 24, 39, 0.65);
+      color: #fff;
+      font-size: 0.65rem;
+      padding: 2px 6px;
+      border-radius: 10px;
+      pointer-events: none;
+    }
+
     .card-body { padding: 10px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-    .card-title { font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; line-height: 1.25; }
-    .card-desc { font-size: 0.78rem; color: #6b7280; margin-bottom: 10px; }
-    .btn { display: block; text-align: center; background: #ffe600; color: #111827; font-weight: 700; font-size: 0.85rem; padding: 10px 8px; border-radius: 8px; text-decoration: none; }
-    .btn:active { opacity: 0.85; }
+    .card-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; line-height: 1.25; color: #111827; }
+    .card-desc { font-size: 0.76rem; color: #6b7280; margin-bottom: 12px; line-height: 1.3; }
+
+    /* Botón con efecto de brillo animado */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      text-align: center;
+      background: #ffe600;
+      color: #111827;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 10px 8px;
+      border-radius: 8px;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(255, 230, 0, 0.4);
+    }
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+      animation: shine 3s infinite;
+    }
+
+    /* Animaciones */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shine {
+      0% { left: -100%; }
+      25% { left: 150%; }
+      100% { left: 150%; }
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>Mis Recomendados</h1>
-    <p>Toca cualquier producto para verlo directo en Mercado Libre</p>
+    <h1>Ofertas en mis tiendas</h1>
   </header>
 
   <main class="grid">
 
-    <!-- PRODUCTO 1 (Copia desde aquí hasta </div> para agregar más) -->
+    <!-- PRODUCTO 1 -->
     <div class="card">
-      <img src="https://via.placeholder.com/300x300?text=Foto+Producto+1" alt="Producto 1">
-      <div class="card-body">
-        <div>
-          <div class="card-title">Nombre del Producto 1</div>
-          <div class="card-desc">Breve motivo por el que lo recomiendas.</div>
+      <div class="carousel-wrapper">
+        <div class="carousel">
+          <img src="https://http2.mlstatic.com/D_NQ_NP_2X_663637-MLA117980676237_092026-F.webp" alt="Tienda Casa Campaña Grandes Para Acampar 4-6">
+          <!-- Para activar el carrusel en este producto, pega más líneas de <img src="LINK_DE_FOTO"> aquí abajo -->
         </div>
-        <a class="btn" href="PEGA_AQUI_TU_LINK_DE_AFILIADO" target="_blank" rel="noopener">Ver en Mercado Libre</a>
       </div>
-    </div>
-
-    <!-- PRODUCTO 2 -->
-    <div class="card">
-      <img src="https://via.placeholder.com/300x300?text=Foto+Producto+2" alt="Producto 2">
       <div class="card-body">
         <div>
-          <div class="card-title">Nombre del Producto 2</div>
-          <div class="card-desc">Calidad-precio excelente y envío rápido.</div>
+          <div class="card-title">Tienda Casa Campaña Grandes Para Acampar 4-6</div>
+          <div class="card-desc">Cada viaje comienza con el deseo de hacer de la naturaleza nuestro hogar.</div>
         </div>
-        <a class="btn" href="PEGA_AQUI_TU_LINK_DE_AFILIADO" target="_blank" rel="noopener">Ver en Mercado Libre</a>
+        <a class="btn" href="https://meli.la/2yhgVRR" target="_blank" rel="noopener">Ver en Mercado Libre</a>
       </div>
     </div>
 
